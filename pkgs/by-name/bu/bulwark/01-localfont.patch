@@ -1,0 +1,32 @@
+diff --git a/app/(main)/layout.tsx b/app/(main)/layout.tsx
+index b98b064..c53d0ed 100644
+--- a/app/(main)/layout.tsx
++++ b/app/(main)/layout.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata, Viewport } from "next";
+-import { Geist, Geist_Mono } from "next/font/google";
++import localFont from "next/font/local";
+ import { headers } from "next/headers";
+ import { getLocale } from "next-intl/server";
+ import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+@@ -7,14 +7,14 @@ import { ServiceWorkerRegistration } from "@/components/service-worker-registrat
+ import { configManager } from "@/lib/admin/config-manager";
+ import "../globals.css";
+ 
+-const geistSans = Geist({
+-  variable: "--font-geist-sans",
+-  subsets: ["latin"],
++const geistSans = localFont({
++  src: './fonts/Geist.ttf',
++  variable: "--font-geist-sans"
+ });
+ 
+-const geistMono = Geist_Mono({
+-  variable: "--font-geist-mono",
+-  subsets: ["latin"],
++const geistMono = localFont({
++  src: './fonts/Geist.ttf',
++  variable: "--font-geist-mono"
+ });
+ 
+ export const viewport: Viewport = {
