@@ -1,5 +1,5 @@
 diff --git a/app/(main)/layout.tsx b/app/(main)/layout.tsx
-index b98b064..c53d0ed 100644
+index ac5c3b4..0fad5b5 100644
 --- a/app/(main)/layout.tsx
 +++ b/app/(main)/layout.tsx
 @@ -1,5 +1,5 @@
@@ -9,24 +9,50 @@ index b98b064..c53d0ed 100644
  import { headers } from "next/headers";
  import { getLocale } from "next-intl/server";
  import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
-@@ -7,14 +7,14 @@ import { ServiceWorkerRegistration } from "@/components/service-worker-registrat
- import { configManager } from "@/lib/admin/config-manager";
+@@ -8,14 +8,14 @@ import { configManager } from "@/lib/admin/config-manager";
+ import { withBasePath } from "@/lib/browser-navigation";
  import "../globals.css";
  
 -const geistSans = Geist({
--  variable: "--font-geist-sans",
--  subsets: ["latin"],
 +const geistSans = localFont({
-+  src: './fonts/Geist.ttf',
-+  variable: "--font-geist-sans"
++  src: '../fonts/Geist.ttf',
+   variable: "--font-geist-sans",
+-  subsets: ["latin"],
  });
  
 -const geistMono = Geist_Mono({
--  variable: "--font-geist-mono",
--  subsets: ["latin"],
 +const geistMono = localFont({
-+  src: './fonts/Geist.ttf',
-+  variable: "--font-geist-mono"
++  src: '../fonts/Geist.ttf',
+   variable: "--font-geist-mono",
+-  subsets: ["latin"],
  });
  
  export const viewport: Viewport = {
+diff --git a/app/(sandbox)/layout.tsx b/app/(sandbox)/layout.tsx
+index 9813c79..621afd6 100644
+--- a/app/(sandbox)/layout.tsx
++++ b/app/(sandbox)/layout.tsx
+@@ -1,16 +1,16 @@
+ import type { Metadata } from 'next';
+ import type { ReactNode } from 'react';
+-import { Geist, Geist_Mono } from 'next/font/google';
++import localFont from "next/font/local";
+ import '../globals.css';
+ 
+-const geistSans = Geist({
+-  variable: '--font-geist-sans',
+-  subsets: ['latin'],
++const geistSans = localFont({
++  src: '../fonts/Geist.ttf',
++  variable: "--font-geist-sans",
+ });
+ 
+-const geistMono = Geist_Mono({
+-  variable: '--font-geist-mono',
+-  subsets: ['latin'],
++const geistMono = localFont({
++  src: '../fonts/Geist.ttf',
++  variable: "--font-geist-mono",
+ });
+ 
+ export const metadata: Metadata = {
